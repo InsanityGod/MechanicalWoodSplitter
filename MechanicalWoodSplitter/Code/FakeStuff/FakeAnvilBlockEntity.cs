@@ -10,15 +10,13 @@ using InDappledGroves.Util.Config;
 
 namespace MechanicalWoodSplitter.Code.FakeStuff
 {
-    public class FakeBlockEntityAnvil : BlockEntityAnvil
+    public class FakeBlockEntityAnvil(HelveAxeBaseBlockEntitybehavior helveAxeBehavior) : BlockEntityAnvil
     {
         public IDGBEWorkstation workstation { get; internal set; }
 
         public ItemStack HelveAxeStack => (HelveAxeBehavior.Blockentity as BEHelveHammer)?.HammerStack;
 
-        public readonly HelveAxeBaseBlockEntitybehavior HelveAxeBehavior;
-
-        public FakeBlockEntityAnvil(HelveAxeBaseBlockEntitybehavior helveAxeBehavior) => HelveAxeBehavior = helveAxeBehavior;
+        public readonly HelveAxeBaseBlockEntitybehavior HelveAxeBehavior = helveAxeBehavior;
 
         public override void OnHelveHammerHit()
         {
@@ -70,29 +68,28 @@ namespace MechanicalWoodSplitter.Code.FakeStuff
         public void FinishRecipe()
         {
             workstation.recipecomplete = true;
-            ItemStack resolvedItemstack = workstation.recipeHandler.recipe.ReturnStack.ResolvedItemstack;
-            var craftedStack = workstation.recipeHandler.recipe.TryCraftNow(HelveAxeBehavior.Api, workstation.InputSlot);
+            ItemStack? resolvedItemstack = workstation.recipeHandler.recipe.ReturnStack.ResolvedItemstack;
+            var craftedStacks = workstation.recipeHandler.recipe.TryCraftNow(HelveAxeBehavior.Api, workstation.InputSlot);
             workstation.InputSlot.Itemstack = null;
 
             if (resolvedItemstack.Collectible.FirstCodePart(0) != "air")
             {
-                if (resolvedItemstack.Collectible.FirstCodePart(0) == craftedStack.Collectible.FirstCodePart(0))
-                {
-                    craftedStack.StackSize += 1;
-                }
-                else workstation.InputSlot.Itemstack = resolvedItemstack.Clone();
+                craftedStacks= [..craftedStacks, resolvedItemstack.Clone()];
             }
 
-            SpawnOutput(craftedStack);
+            SpawnOutput(craftedStacks);
 
             workstation.recipeHandler.clearRecipe(true);
         }
 
-        public void SpawnOutput(ItemStack output)
+        public void SpawnOutput(ItemStack[] outputs)
         {
-            for (int i = output.StackSize; i > 0; i--)
+            foreach(var output in outputs)
             {
-                HelveAxeBehavior.Api.World.SpawnItemEntity(new ItemStack(output.Collectible, 1), workstation.Pos.ToVec3d(), new Vec3d(0.05000000074505806, 0.10000000149011612, 0.05000000074505806));
+                for (int i = output.StackSize; i > 0; i--)
+                {
+                    HelveAxeBehavior.Api.World.SpawnItemEntity(new ItemStack(output.Collectible, 1), workstation.Pos.ToVec3d(), new Vec3d(0.05000000074505806, 0.10000000149011612, 0.05000000074505806));
+                }
             }
         }
     }
