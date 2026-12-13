@@ -22,14 +22,16 @@
 
 ## Download
 
-[![Download Latest Release](https://img.shields.io/github/v/release/calk08/StandaloneHelveAxe?label=Download&color=blue)](https://github.com/calk08/StandaloneHelveAxe/releases/latest)
+[![Vintage Story Mod DB](https://img.shields.io/badge/Vintage_Story-Mod_DB-8B5E3C)](https://mods.vintagestory.at/standalonehelveaxe)
+[![GitHub Release](https://img.shields.io/github/v/release/calk08/StandaloneHelveAxe?label=GitHub&color=blue)](https://github.com/calk08/StandaloneHelveAxe/releases/latest)
 
 ## Installation
 
-1. Download the mod ZIP from the latest release.
-2. Place it in `%APPDATA%\VintagestoryData\Mods`.
-3. Launch Vintage Story.
+1. Download the latest mod ZIP from Vintage Story Mod DB or GitHub Releases.
+2. Place the ZIP in `%APPDATA%\VintagestoryData\Mods`.
+3. Launch Vintage Story and enable the mod.
 
+In Dappled Groves is not required.
 
 
 ## Credits
