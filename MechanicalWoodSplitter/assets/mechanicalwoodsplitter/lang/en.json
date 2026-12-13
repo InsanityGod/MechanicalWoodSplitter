@@ -15,5 +15,7 @@
   "item-helveaxehead-blackbronze": "Black bronze helve axe head",
   "item-helveaxehead-iron": "Iron helve axe head",
   "item-helveaxehead-steel": "Steel helve axe head",
-  "item-helveaxehead-meteoriciron": "Meteoric iron helve axe head"
+  "item-helveaxehead-meteoriciron": "Meteoric iron helve axe head",
+  "block-choppingblock": "Chopping block",
+  "blockdesc-choppingblock": "Load logs by hand or chute. A powered helve axe splits each log into four firewood."
 }
