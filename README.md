@@ -1,4 +1,4 @@
-**Features**
+## Features
 
 - Removed the In Dappled Groves dependency.
 
@@ -13,18 +13,25 @@
 - Produces four firewood per log.
 
 
-**Compatibility**
+## Compatibility
 
 - Tested on Vintage Story 1.22.7.
 
 - Multiplayer compatibility has not been tested.
 
 
-**Installation**
+## Download
 
-- Download the attached ZIP and place it in your Vintage Story Mods folder.
+[Download Standalone Helve Axe](https://github.com/calk08/StandaloneHelveAxe/releases/latest)
+
+## Installation
+
+1. Download the mod ZIP from the latest release.
+2. Place it in `%APPDATA%\VintagestoryData\Mods`.
+3. Launch Vintage Story.
 
 
-**Credits**
 
-- Based on Mechanical Wood Splitter by TheInsanityGod.
+## Credits
+
+Based on Mechanical Wood Splitter by TheInsanityGod.
