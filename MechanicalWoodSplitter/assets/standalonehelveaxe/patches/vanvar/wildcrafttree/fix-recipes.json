@@ -1,6 +1,6 @@
 [
   {
-    "file": "mechanicalwoodsplitter:recipes/grid/vanvar/wildcrafttree/helveaxe-tinbronze.json",
+    "file": "standalonehelveaxe:recipes/grid/vanvar/wildcrafttree/helveaxe-tinbronze.json",
     "op": "replace",
     "path": "/enabled",
     "value": "true",
@@ -10,7 +10,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:recipes/grid/vanvar/wildcrafttree/helveaxe-bismuthbronze.json",
+    "file": "standalonehelveaxe:recipes/grid/vanvar/wildcrafttree/helveaxe-bismuthbronze.json",
     "op": "replace",
     "path": "/enabled",
     "value": "true",
@@ -20,7 +20,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:recipes/grid/vanvar/wildcrafttree/helveaxe-blackbronze.json",
+    "file": "standalonehelveaxe:recipes/grid/vanvar/wildcrafttree/helveaxe-blackbronze.json",
     "op": "replace",
     "path": "/enabled",
     "value": "true",
@@ -30,7 +30,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:recipes/grid/vanvar/wildcrafttree/helveaxe-iron.json",
+    "file": "standalonehelveaxe:recipes/grid/vanvar/wildcrafttree/helveaxe-iron.json",
     "op": "replace",
     "path": "/enabled",
     "value": "true",
@@ -40,7 +40,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:recipes/grid/vanvar/wildcrafttree/helveaxe-meteoriciron.json",
+    "file": "standalonehelveaxe:recipes/grid/vanvar/wildcrafttree/helveaxe-meteoriciron.json",
     "op": "replace",
     "path": "/enabled",
     "value": "true",
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:recipes/grid/vanvar/wildcrafttree/helveaxe-steel.json",
+    "file": "standalonehelveaxe:recipes/grid/vanvar/wildcrafttree/helveaxe-steel.json",
     "op": "replace",
     "path": "/enabled",
     "value": "true",

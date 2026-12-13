@@ -1,7 +1,7 @@
 {
   "code": "choppingblock",
-  "class": "mechanicalwoodsplitter.choppingblock",
-  "entityClass": "mechanicalwoodsplitter.choppingblock",
+  "class": "standalonehelveaxe.choppingblock",
+  "entityClass": "standalonehelveaxe.choppingblock",
   "shape": { "base": "block/choppingblock" },
   "blockmaterial": "Wood",
   "drawtype": "JSON",

@@ -1,6 +1,6 @@
 {
   "code": "helveaxe",
-  "class": "mechanicalwoodsplitter.helveaxe",
+  "class": "standalonehelveaxe.helveaxe",
   "shape": { "base": "helveaxe" },
   "variantgroups": [
     {

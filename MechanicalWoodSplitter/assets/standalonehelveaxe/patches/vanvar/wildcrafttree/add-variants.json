@@ -1,6 +1,6 @@
 [
   {
-    "file": "mechanicalwoodsplitter:itemtypes/helveaxe.json",
+    "file": "standalonehelveaxe:itemtypes/helveaxe.json",
     "op": "addmerge",
     "path": "/variantgroups",
     "value": [

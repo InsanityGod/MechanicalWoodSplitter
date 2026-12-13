@@ -1,6 +1,6 @@
 [
   {
-    "file": "mechanicalwoodsplitter:itemtypes/helveaxe.json",
+    "file": "standalonehelveaxe:itemtypes/helveaxe.json",
     "op": "add",
     "path": "/behaviorsByType",
     "value": {
@@ -8,7 +8,7 @@
         {
           "name": "VanillaVariants.ItemName",
           "properties": {
-            "parts": [ "mechanicalwoodsplitter:item-helveaxe-{metal}", " (", "material-{wood}", ")" ]
+            "parts": [ "standalonehelveaxe:item-helveaxe-{metal}", " (", "material-{wood}", ")" ]
           }
         }
       ]
@@ -18,7 +18,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:itemtypes/helveaxe.json",
+    "file": "standalonehelveaxe:itemtypes/helveaxe.json",
     "op": "addmerge",
     "path": "/variantgroups",
     "value": [
@@ -37,7 +37,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:itemtypes/helveaxe.json",
+    "file": "standalonehelveaxe:itemtypes/helveaxe.json",
     "op": "addmerge",
     "path": "/skipVariants",
     "value": [ "*-oak-*" ],
@@ -46,7 +46,7 @@
     ]
   },
   {
-    "file": "mechanicalwoodsplitter:itemtypes/helveaxe.json",
+    "file": "standalonehelveaxe:itemtypes/helveaxe.json",
     "op": "add",
     "path": "/texturesByType",
     "value": {

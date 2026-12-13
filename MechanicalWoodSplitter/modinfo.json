@@ -1,9 +1,10 @@
-{
+﻿{
   "type": "code",
-  "modid": "mechanicalwoodsplitter",
+  "modid": "standalonehelveaxe",
   "name": "Standalone Helve Axe",
   "authors": ["TheInsanityGod", "Standalone fork contributors"],
   "description": "Mechanically split vanilla logs into firewood without changing woodworking progression.",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "dependencies": { "game": "1.22.0", "survival": "" }
 }
+
