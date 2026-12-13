@@ -22,7 +22,7 @@
 
 ## Download
 
-[Download Standalone Helve Axe](https://github.com/calk08/StandaloneHelveAxe/releases/latest)
+[![Download Latest Release](https://img.shields.io/github/v/release/calk08/StandaloneHelveAxe?label=Download&color=blue)](https://github.com/calk08/StandaloneHelveAxe/releases/latest)
 
 ## Installation
 
