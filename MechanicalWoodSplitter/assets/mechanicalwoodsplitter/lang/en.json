@@ -1,6 +1,5 @@
 {
-  "itemdesc-helveaxe-*": "Used with mechanical power to automate wood splitting
-(requires a chopping block instead of an anvil)",
+  "itemdesc-helveaxe-*": "Used with mechanical power to automate wood splitting\n(requires a chopping block instead of an anvil)",
 
   "item-helveaxe-*": "Helve axe",
   "item-helveaxe-tinbronze": "Tin bronze helve axe",
@@ -17,5 +16,8 @@
   "item-helveaxehead-steel": "Steel helve axe head",
   "item-helveaxehead-meteoriciron": "Meteoric iron helve axe head",
   "block-choppingblock": "Chopping block",
-  "blockdesc-choppingblock": "Load logs by hand or chute. A powered helve axe splits each log into four firewood."
+  "blockdesc-choppingblock": "Load logs by hand or chute. A powered helve axe splits each log into four firewood.",
+  "choppingblock-load": "Right-click with a log to load.",
+  "choppingblock-progress": "Splitting progress: {0}%",
+  "choppingblock-unload": "Right-click with empty hand to unload."
 }

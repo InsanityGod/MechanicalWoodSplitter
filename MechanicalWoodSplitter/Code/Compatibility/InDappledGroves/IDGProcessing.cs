@@ -75,7 +75,6 @@ namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
             workstation.recipecomplete = false;
             if (workstation.InputSlot.Empty) return;
 
-
             workstation.recipeHandler.GetMatchingRecipes(
                 api.World,
                 workstation.InputSlot,
@@ -109,9 +108,13 @@ namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
 
                 foreach (var output in craftedStacks)
                 {
+                    // IDG leaves empty entries for outputs with a non-positive quantity.
+                    if (output == null) continue;
                     for (int i = output.StackSize; i > 0; i--)
                     {
-                        api.World.SpawnItemEntity(new ItemStack(output.Collectible, 1), workstation.Pos.ToVec3d(), new Vec3d(0.05, 0.1, 0.05));
+                        var single = output.Clone();
+                        single.StackSize = 1;
+                        api.World.SpawnItemEntity(single, workstation.Pos.ToVec3d(), new Vec3d(0.05, 0.1, 0.05));
                     }
                 }
 

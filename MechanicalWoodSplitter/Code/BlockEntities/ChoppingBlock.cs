@@ -2,6 +2,7 @@
 using System;
 using System.Text;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
@@ -121,12 +122,12 @@ namespace MechanicalWoodSplitter.Code.BlockEntities
 
         public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
         {
-            if (InputSlot.Empty) dsc.AppendLine("Right-click with a log to load.");
+            if (InputSlot.Empty) dsc.AppendLine(Lang.Get("mechanicalwoodsplitter:choppingblock-load"));
             else
             {
                 dsc.AppendLine(InputSlot.Itemstack.GetName());
-                dsc.AppendLine($"Splitting progress: {Math.Min(100, progress / WorkPerLog * 100):0}%");
-                dsc.AppendLine("Right-click with empty hand to unload.");
+                dsc.AppendLine(Lang.Get("mechanicalwoodsplitter:choppingblock-progress", Math.Round(Math.Min(100, progress / WorkPerLog * 100))));
+                dsc.AppendLine(Lang.Get("mechanicalwoodsplitter:choppingblock-unload"));
             }
         }
     }
