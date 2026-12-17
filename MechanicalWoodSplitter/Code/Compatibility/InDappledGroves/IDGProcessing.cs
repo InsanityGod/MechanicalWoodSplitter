@@ -25,6 +25,10 @@ namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
             // The chunk may have unloaded or the block may have been removed before the callback.
             if (blocks.GetBlockEntity(pos) != source) return;
 
+            // Other mods can reuse BEChoppingBlock; only migrate our own block.
+            var code = blocks.GetBlock(pos).Code;
+            if (code.Domain != "mechanicalwoodsplitter" || code.Path != "choppingblock") return;
+
             // The standalone shape uses oak textures and has no directional variant.
             var replacement = world.GetBlock(new AssetLocation("indappledgroves:choppingblock-oak-east"));
             if (replacement == null || replacement.BlockId == 0)
