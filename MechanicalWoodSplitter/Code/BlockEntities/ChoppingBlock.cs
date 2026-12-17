@@ -89,7 +89,6 @@ namespace MechanicalWoodSplitter.Code.BlockEntities
             if (Api == null || Api.Side != EnumAppSide.Server || !IsLog(InputSlot.Itemstack)) return;
             var output = Api.World.GetItem(new AssetLocation("game:firewood"));
             progress += axe.HelveAxeDamage;
-            Api.World.PlaySoundAt(new AssetLocation("game:sounds/block/chop2"), Pos.X + 0.5, Pos.Y + 0.35, Pos.Z + 0.5, null);
             if (progress >= WorkPerLog)
             {
                 // Consume exactly one log; no intermediate slabs or dependency recipes.

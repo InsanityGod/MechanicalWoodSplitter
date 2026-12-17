@@ -75,7 +75,6 @@ namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
             workstation.recipecomplete = false;
             if (workstation.InputSlot.Empty) return;
 
-            api.World.PlaySoundAt(new AssetLocation("game:sounds/block/chop2"), workstation.Pos.X, workstation.Pos.Y, workstation.Pos.Z, null);
 
             workstation.recipeHandler.GetMatchingRecipes(
                 api.World,

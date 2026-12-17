@@ -18,8 +18,16 @@ namespace MechanicalWoodSplitter.Code.FakeStuff
         public override void OnHelveHammerHit()
         {
             var api = HelveAxeBehavior.Api;
-            if (api.Side != EnumAppSide.Server || workstation == null || HelveAxeStack?.Collectible is not HelveAxe axe) return;
+            if (workstation == null || HelveAxeStack?.Collectible is not HelveAxe axe) return;
             if (api.World.BlockAccessor.GetBlockEntity(workstation.Pos) != workstation) return;
+
+            // Vanilla calls this on visible client impacts as well as server processing ticks.
+            if (api.Side == EnumAppSide.Client)
+            {
+                api.World.PlaySoundAt(new AssetLocation("game:sounds/block/chop2"), workstation.Pos.X + 0.5,
+                    workstation.Pos.Y + 0.5, workstation.Pos.Z + 0.5, null, true, 12f, 1f);
+                return;
+            }
             if (workstation is BEChoppingBlock choppingBlock)
             {
                 choppingBlock.Strike(axe);
