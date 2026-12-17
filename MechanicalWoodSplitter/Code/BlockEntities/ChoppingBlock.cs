@@ -6,6 +6,7 @@ using Vintagestory.API.Datastructures;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 using MechanicalWoodSplitter.Code.Items;
+using MechanicalWoodSplitter.Code.Compatibility.InDappledGroves;
 
 namespace MechanicalWoodSplitter.Code.BlockEntities
 {
@@ -43,6 +44,12 @@ namespace MechanicalWoodSplitter.Code.BlockEntities
             // No chute may extract unprocessed logs. Firewood is ejected into the world.
             inventory.OnGetAutoPullFromSlot = face => null;
             inventory.SlotModified += OnSlotModified;
+
+            if (api.Side == EnumAppSide.Server && api.ModLoader.IsModEnabled("indappledgroves"))
+            {
+                // Wait until the block entity has been added to the world.
+                RegisterDelayedCallback(_ => IDGProcessing.MigrateChoppingBlock(this), 1);
+            }
         }
 
         private void OnSlotModified(int slotId)

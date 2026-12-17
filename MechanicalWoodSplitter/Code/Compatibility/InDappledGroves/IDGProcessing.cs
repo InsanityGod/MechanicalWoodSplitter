@@ -1,5 +1,6 @@
 using InDappledGroves.BlockEntities;
 using InDappledGroves.Util.Config;
+using MechanicalWoodSplitter.Code.BlockEntities;
 using MechanicalWoodSplitter.Code.Items;
 using System.Runtime.CompilerServices;
 using Vintagestory.API.Common;
@@ -12,6 +13,55 @@ namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
     {
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static bool IsWorkstation(BlockEntity station) => station is IDGBEWorkstation;
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        internal static void MigrateChoppingBlock(BEChoppingBlock source)
+        {
+            var api = source.Api;
+            var world = api.World;
+            var pos = source.Pos;
+            var blocks = world.BlockAccessor;
+
+            // The chunk may have unloaded or the block may have been removed before the callback.
+            if (blocks.GetBlockEntity(pos) != source) return;
+
+            // The standalone shape uses oak textures and has no directional variant.
+            var replacement = world.GetBlock(new AssetLocation("indappledgroves:choppingblock-oak-east"));
+            if (replacement == null || replacement.BlockId == 0)
+            {
+                api.Logger.Warning("Mechanical Wood Splitter: IDG chopping block not found; leaving the standalone block at " + pos);
+                return;
+            }
+
+            // Remove the input before replacing the old block entity so it cannot be dropped twice.
+            var stack = source.InputSlot.Empty ? null : source.InputSlot.TakeOutWhole();
+            blocks.SetBlock(replacement.BlockId, pos);
+
+            if (blocks.GetBlockEntity(pos) is IDGBEWorkstation workstation)
+            {
+                if (stack == null) return;
+
+                // Use the same recipe acceptance check as IDG's automated input.
+                if (workstation.InputSlot.Empty && stack.StackSize <= workstation.InputSlot.MaxSlotStackSize &&
+                    workstation.recipeHandler.GetMatchingRecipes(world, new DummySlot(stack), "any",
+                        workstation.InventoryClassName, workstation.workstationtype, out _))
+                {
+                    workstation.InputSlot.Itemstack = stack;
+                    workstation.InputSlot.MarkDirty();
+                    workstation.updateMeshes();
+                    workstation.MarkDirty(true);
+                    return;
+                }
+            }
+            else
+            {
+                api.Logger.Warning("Mechanical Wood Splitter: IDG workstation was not created at " + pos);
+            }
+
+            // Do not discard a log that IDG cannot process.
+            if (stack != null)
+                world.SpawnItemEntity(stack, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+        }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         internal static void Strike(ICoreAPI api, BlockEntity station, HelveAxe axe)
