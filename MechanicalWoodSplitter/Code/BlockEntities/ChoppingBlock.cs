@@ -87,10 +87,8 @@ namespace MechanicalWoodSplitter.Code.BlockEntities
         public void Strike(HelveAxe axe)
         {
             if (Api == null || Api.Side != EnumAppSide.Server || !IsLog(InputSlot.Itemstack)) return;
-            var output = (CollectibleObject)Api.World.GetItem(new AssetLocation("game:firewood"))
-                ?? Api.World.GetBlock(new AssetLocation("game:firewood"));
-            if (output == null || output.Id == 0) return;
-            progress += Math.Max(0.1f, axe.HelveAxeDamage);
+            var output = Api.World.GetItem(new AssetLocation("game:firewood"));
+            progress += axe.HelveAxeDamage;
             Api.World.PlaySoundAt(new AssetLocation("game:sounds/block/chop2"), Pos.X + 0.5, Pos.Y + 0.35, Pos.Z + 0.5, null);
             if (progress >= WorkPerLog)
             {

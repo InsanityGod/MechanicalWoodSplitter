@@ -1,9 +1,14 @@
 {
   "type": "code",
   "modid": "mechanicalwoodsplitter",
-  "name": "Standalone Helve Axe",
-  "authors": ["TheInsanityGod", "Standalone fork contributors"],
-  "description": "Mechanically split vanilla logs into firewood without changing woodworking progression.",
-  "version": "1.3.0",
-  "dependencies": { "game": "1.22.0", "survival": "" }
+  "name": "Mechanical Wood Splitter",
+  "authors": [
+    "TheInsanityGod"
+  ],
+  "description": "Mechanically split wood with a helve axe, with optional In Dappled Groves integration.",
+  "version": "1.2.3",
+  "dependencies": {
+    "game": "1.22.0",
+    "survival": ""
+  }
 }
