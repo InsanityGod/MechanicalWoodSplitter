@@ -1,0 +1,11 @@
+{
+  "Dependencies": [
+    {
+      "ModId": "standalonehelveaxe",
+      "Label": "Overlapping mechanical wood splitting mods",
+      "Description": "Standalone Helve Axe and Mechanical Wood Splitter both modify helve hammers. Avoid using both in the same world and back up your save before removing either mod.",
+      "Severity": "Warning",
+      "Criteria": []
+    }
+  ]
+}
