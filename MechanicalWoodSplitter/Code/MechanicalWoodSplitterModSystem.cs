@@ -1,5 +1,4 @@
 using MechanicalWoodSplitter.Code.BlockEntities;
-using HarmonyLib;
 using MechanicalWoodSplitter.Code.EntityBehaviors;
 using MechanicalWoodSplitter.Code.Items;
 using System.Linq;
@@ -9,21 +8,16 @@ using Vintagestory.GameContent.Mechanics;
 
 namespace MechanicalWoodSplitter.Code
 {
-    public class MechanicalWoodSplitterModSystem : ModSystem
+    public partial class MechanicalWoodSplitterModSystem : ModSystem
     {
-        private Harmony harmony;
-
         public override void Start(ICoreAPI api)
         {
             api.RegisterItemClass($"{Mod.Info.ModID}.helveaxe", typeof(HelveAxe));
             api.RegisterBlockClass($"{Mod.Info.ModID}.choppingblock", typeof(BlockChoppingBlock));
             api.RegisterBlockEntityClass($"{Mod.Info.ModID}.choppingblock", typeof(BEChoppingBlock));
             api.RegisterBlockEntityBehaviorClass($"{Mod.Info.ModID}.HelveAxeBaseBlockEntityBehavior", typeof(HelveAxeBaseBlockEntitybehavior));
-            if (!Harmony.HasAnyPatches(Mod.Info.ModID))
-            {
-                harmony = new Harmony(Mod.Info.ModID);
-                harmony.PatchAllUncategorized();
-            }
+            // Keep the existing registry names rather than using AutoRegistry via AutoSetup.
+            AutoPatch(api);
         }
 
         public override void AssetsFinalize(ICoreAPI api)
@@ -37,6 +31,6 @@ namespace MechanicalWoodSplitter.Code
             }
         }
 
-        public override void Dispose() => harmony?.UnpatchAll(Mod.Info.ModID);
+        public override void Dispose() => AutoDispose();
     }
 }
