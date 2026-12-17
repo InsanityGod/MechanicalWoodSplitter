@@ -1,5 +1,6 @@
 using HarmonyLib;
 using MechanicalWoodSplitter.Code.BlockEntities;
+using MechanicalWoodSplitter.Code.Compatibility.InDappledGroves;
 using MechanicalWoodSplitter.Code.EntityBehaviors;
 using MechanicalWoodSplitter.Code.Items;
 using Vintagestory.API.MathTools;
@@ -22,10 +23,13 @@ namespace MechanicalWoodSplitter.Code.HarmonyPatches
                 return; // vanilla hammer and anvil remain untouched
             }
             var pos = traverse.Field("anvilPos").GetValue<BlockPos>();
-            var station = __instance.Api.World.BlockAccessor.GetBlockEntity(pos) as BEChoppingBlock;
-            behavior.FakeAnvil.workstation = station;
+            var api = __instance.Api;
+            var station = api.World.BlockAccessor.GetBlockEntity(pos);
+            var supported = station is BEChoppingBlock ||
+                (api.ModLoader.IsModEnabled("indappledgroves") && IDGProcessing.IsWorkstation(station));
+            behavior.FakeAnvil.workstation = supported ? station : null;
             // Do not allow a helve axe to hammer an actual anvil.
-            target.SetValue(station == null ? null : behavior.FakeAnvil);
+            target.SetValue(supported ? behavior.FakeAnvil : null);
         }
     }
 }
