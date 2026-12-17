@@ -1,0 +1,26 @@
+[
+  {
+    "file": "mechanicalwoodsplitter:recipes/grid/choppingblock.json",
+    "op": "add",
+    "path": "/0/enabled",
+    "value": false,
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "indappledgroves"
+      }
+    ]
+  },
+  {
+    "file": "mechanicalwoodsplitter:blocktypes/choppingblock.json",
+    "op": "replace",
+    "path": "/creativeinventory",
+    "value": {},
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "indappledgroves"
+      }
+    ]
+  }
+]
