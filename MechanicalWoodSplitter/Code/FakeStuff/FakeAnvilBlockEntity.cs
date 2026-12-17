@@ -1,95 +1,40 @@
-﻿using HarmonyLib;
-using InDappledGroves.BlockEntities;
+using MechanicalWoodSplitter.Code.BlockEntities;
+using MechanicalWoodSplitter.Code.Compatibility.InDappledGroves;
 using MechanicalWoodSplitter.Code.EntityBehaviors;
 using MechanicalWoodSplitter.Code.Items;
+using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 using Vintagestory.GameContent.Mechanics;
-using Vintagestory.API.Common;
-using Vintagestory.API.MathTools;
-using InDappledGroves.Util.Config;
 
 namespace MechanicalWoodSplitter.Code.FakeStuff
 {
+    // Reuses the vanilla helve strike callback without performing anvil work.
     public class FakeBlockEntityAnvil(HelveAxeBaseBlockEntitybehavior helveAxeBehavior) : BlockEntityAnvil
     {
-        public IDGBEWorkstation workstation { get; internal set; }
-
+        public BlockEntity workstation { get; internal set; }
         public ItemStack HelveAxeStack => (HelveAxeBehavior.Blockentity as BEHelveHammer)?.HammerStack;
-
         public readonly HelveAxeBaseBlockEntitybehavior HelveAxeBehavior = helveAxeBehavior;
 
         public override void OnHelveHammerHit()
         {
-            if (HelveAxeBehavior.Api.Side != EnumAppSide.Server || workstation == null || HelveAxeStack?.Collectible is not HelveAxe) return;
+            var api = HelveAxeBehavior.Api;
+            if (workstation == null || HelveAxeStack?.Collectible is not HelveAxe axe) return;
+            if (api.World.BlockAccessor.GetBlockEntity(workstation.Pos) != workstation) return;
 
-            workstation.recipecomplete = false;
-            if (workstation.InputSlot.Empty) return;
-
-            HelveAxeBehavior.Api.World.PlaySoundAt(new AssetLocation("sounds/block/chop2"), workstation.Pos.X, workstation.Pos.Y, workstation.Pos.Z, null);
-
-            workstation.recipeHandler.GetMatchingRecipes(
-                HelveAxeBehavior.Api.World,
-                workstation.InputSlot,
-                "chopping",
-                workstation.Block.Attributes["inventoryclass"].ToString(),
-                workstation.Block.Attributes["workstationproperties"]["workstationtype"].ToString(),
-                out var recipe
-            );
-
-            workstation.recipeHandler.recipe = recipe;
-            if (recipe == null) return;
-
-
-            ProgressRecipe();
-            workstation.updateMeshes();
-            workstation.MarkDirty(true);
-        }
-
-        public bool ProgressRecipe()
-        {
-            if (HelveAxeBehavior.Api.Side != EnumAppSide.Server) return false;
-            
-            ItemStack inputStack = workstation.InputSlot.Itemstack;
-            workstation.recipeHandler.resistance = (inputStack.Block != null ? inputStack.Block.Resistance : inputStack.Item.Attributes["resistance"].AsFloat(0f)) * IDGToolConfig.Current.baseWorkstationResistanceMult;
-
-            workstation.recipeHandler.curDmgFromMiningSpeed = (HelveAxeStack.Collectible as HelveAxe).HelveAxeDamage * IDGToolConfig.Current.baseWorkstationMiningSpdMult;
-            workstation.recipeHandler.currentMiningDamage += 0.5f * workstation.recipeHandler.curDmgFromMiningSpeed;
-            workstation.recipeHandler.recipeProgress = workstation.recipeHandler.currentMiningDamage / workstation.recipeHandler.resistance;
-
-            if (workstation.recipeHandler.currentMiningDamage >= workstation.recipeHandler.resistance)
+            // Vanilla calls this on visible client impacts as well as server processing ticks.
+            if (api.Side == EnumAppSide.Client)
             {
-                FinishRecipe();
-                return true;
+                api.World.PlaySoundAt(new AssetLocation("game:sounds/block/chop2"), workstation.Pos.X + 0.5,
+                    workstation.Pos.Y + 0.5, workstation.Pos.Z + 0.5, null, true, 12f, 1f);
+                return;
             }
-
-            return false;
-        }
-
-        public void FinishRecipe()
-        {
-            workstation.recipecomplete = true;
-            ItemStack? resolvedItemstack = workstation.recipeHandler.recipe.ReturnStack.ResolvedItemstack;
-            var craftedStacks = workstation.recipeHandler.recipe.TryCraftNow(HelveAxeBehavior.Api, workstation.InputSlot);
-            workstation.InputSlot.Itemstack = null;
-
-            if (resolvedItemstack.Collectible.FirstCodePart(0) != "air")
+            if (workstation is BEChoppingBlock choppingBlock)
             {
-                craftedStacks= [..craftedStacks, resolvedItemstack.Clone()];
+                choppingBlock.Strike(axe);
             }
-
-            SpawnOutput(craftedStacks);
-
-            workstation.recipeHandler.clearRecipe(true);
-        }
-
-        public void SpawnOutput(ItemStack[] outputs)
-        {
-            foreach(var output in outputs)
+            else if (api.ModLoader.IsModEnabled("indappledgroves"))
             {
-                for (int i = output.StackSize; i > 0; i--)
-                {
-                    HelveAxeBehavior.Api.World.SpawnItemEntity(new ItemStack(output.Collectible, 1), workstation.Pos.ToVec3d(), new Vec3d(0.05000000074505806, 0.10000000149011612, 0.05000000074505806));
-                }
+                IDGProcessing.Strike(api, workstation, axe);
             }
         }
     }

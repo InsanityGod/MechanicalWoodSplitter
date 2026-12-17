@@ -1,0 +1,17 @@
+{
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": { "wood": "game:block/wood/debarked/oak", "top": "game:block/wood/planks/oak1" },
+  "elements": [
+    { "name": "chopping-block", "from": [0, 0, 0], "to": [16, 4, 16],
+      "faces": {
+        "north": { "texture": "#wood", "uv": [0, 0, 16, 4] },
+        "east": { "texture": "#wood", "uv": [0, 0, 16, 4] },
+        "south": { "texture": "#wood", "uv": [0, 0, 16, 4] },
+        "west": { "texture": "#wood", "uv": [0, 0, 16, 4] },
+        "up": { "texture": "#top", "uv": [0, 0, 16, 16] },
+        "down": { "texture": "#top", "uv": [0, 0, 16, 16] }
+      }
+    }
+  ]
+}

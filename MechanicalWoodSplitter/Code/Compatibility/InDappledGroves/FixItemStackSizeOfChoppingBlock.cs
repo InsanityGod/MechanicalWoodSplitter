@@ -1,17 +1,17 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using InDappledGroves.BlockEntities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Reflection;
 using Vintagestory.GameContent;
 
-namespace MechanicalWoodSplitter.Code.HarmonyPatches
+namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
 {
-    [HarmonyPatch(typeof(IDGBEWorkstation), nameof(IDGBEWorkstation.Initialize))]
+    [HarmonyPatchCategory("mod:indappledgroves")]
+    [HarmonyPatch]
     public static class FixItemStackSizeOfChoppingBlock
     {
+        public static MethodBase TargetMethod() =>
+            AccessTools.Method(typeof(IDGBEWorkstation), nameof(IDGBEWorkstation.Initialize));
+
         public static void Postfix(BlockEntityDisplay __instance)
         {
             if (__instance.InventoryClassName != "choppingblock") return;

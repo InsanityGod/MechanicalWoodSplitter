@@ -1,0 +1,27 @@
+[
+  {
+    "ingredientPattern": "A_,LP",
+    "ingredients": {
+      "A": {
+        "type": "item",
+        "code": "game:axe-*",
+        "isTool": true
+      },
+      "L": {
+        "type": "block",
+        "code": "game:log-placed-*-ud"
+      },
+      "P": {
+        "type": "item",
+        "code": "game:plank-*"
+      }
+    },
+    "width": 2,
+    "height": 2,
+    "output": {
+      "type": "block",
+      "code": "choppingblock",
+      "quantity": 1
+    }
+  }
+]

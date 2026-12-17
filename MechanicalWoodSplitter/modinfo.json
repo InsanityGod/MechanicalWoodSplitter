@@ -5,11 +5,10 @@
   "authors": [
     "TheInsanityGod"
   ],
-  "description": "Semi automation for 'In Dappled Groves'",
+  "description": "Mechanically split wood with a helve axe, with optional In Dappled Groves integration.",
   "version": "1.2.3",
   "dependencies": {
-    "game": "",
-    "survival": "",
-    "indappledgroves": ""
+    "game": "1.22.0",
+    "survival": ""
   }
 }
