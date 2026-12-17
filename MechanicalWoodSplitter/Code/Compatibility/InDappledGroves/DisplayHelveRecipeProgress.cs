@@ -1,6 +1,5 @@
 using HarmonyLib;
 using InDappledGroves.BlockEntities;
-using InDappledGroves.CollectibleBehaviors;
 using MechanicalWoodSplitter.Code.Items;
 using System;
 using System.Reflection;
@@ -20,7 +19,7 @@ namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
         public static MethodBase TargetMethod() =>
             AccessTools.Method(typeof(IDGBEWorkstation), nameof(IDGBEWorkstation.GetBlockInfo));
 
-        public static void Postfix(BlockEntityDisplay __instance, IPlayer forPlayer, StringBuilder dsc)
+        public static void Postfix(BlockEntityDisplay __instance, StringBuilder dsc)
         {
             if (__instance is not IDGBEWorkstation workstation || workstation.InputSlot.Empty) return;
 
@@ -42,31 +41,22 @@ namespace MechanicalWoodSplitter.Code.Compatibility.InDappledGroves
             if (!handler.GetMatchingRecipes(world, workstation.InputSlot, "chopping",
                 workstation.InventoryClassName, workstation.workstationtype, out var recipe)) return;
 
-            // IDG already displays the matching output if the player is holding a chopping tool.
-            var held = forPlayer.InventoryManager.ActiveHotbarSlot.Itemstack;
-            bool idgShowsRecipe = held?.Collectible.GetBehavior<BehaviorIDGTool>()?.GetToolModeName(held) == "chopping";
-
-            if (!idgShowsRecipe)
+            // Show the mechanical recipe separately from IDG's handheld tool preview.
+            dsc.AppendLine(helve.HammerStack.GetName() + ":");
+            foreach (var output in recipe.Output)
             {
-                dsc.AppendLine(helve.HammerStack.GetName() + ":");
-                foreach (var output in recipe.Output)
-                {
-                    var stack = output.ResolvedItemstack;
-                    dsc.AppendLine($"{Lang.GetMatching("indappledgroves:recipeoutputstack")} {stack.StackSize} {stack.GetName()}");
-                }
+                var stack = output.ResolvedItemstack;
+                dsc.AppendLine($"{Lang.GetMatching("indappledgroves:recipeoutputstack")} {stack.StackSize} {stack.GetName()}");
+            }
 
-                var returnStack = recipe.ReturnStack.ResolvedItemstack;
-                if (returnStack is { Id: not 0 })
-                {
-                    dsc.AppendLine($"& {returnStack.StackSize} {returnStack.GetName()}");
-                }
+            var returnStack = recipe.ReturnStack.ResolvedItemstack;
+            if (returnStack is { Id: not 0 })
+            {
+                dsc.AppendLine($"& {returnStack.StackSize} {returnStack.GetName()}");
             }
 
             // The percentage is synchronised by IDG, but its recipe object is not.
-            if (!idgShowsRecipe || handler.recipe == null)
-            {
-                dsc.AppendLine($"{Lang.GetMatching("indappledgroves:recipeprogress")} {Math.Round(handler.recipeProgress * 100)}%");
-            }
+            dsc.AppendLine($"{Lang.GetMatching("indappledgroves:recipeprogress")} {Math.Round(handler.recipeProgress * 100)}%");
         }
     }
 }
